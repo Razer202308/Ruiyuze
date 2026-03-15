@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>瑞玉泽机电 · RYZ Electromechanical</title>
+    <!-- 使用柔和、现代的字体与图标库 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fafbfc;
+            color: #1e293b;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 2rem 2rem 1rem;
+        }
+
+        /* 头部与导航 */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0 2rem 0;
+            border-bottom: 1px solid #e9edf2;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-image {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            object-fit: cover;
+            cursor: pointer;
+            border: 2px solid #e2e8f0;
+            transition: all 0.2s;
+        }
+
+        .logo-image:hover {
+            border-color: #2563eb;
+        }
+
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo-text-sub {
+            font-size: 0.9rem;
+            color: #64748b;
+            margin-top: 0.2rem;
+        }
+
+        /* 语言切换按钮 */
+        .language-switcher {
+            display: flex;
+            gap: 0.5rem;
+            background: white;
+            padding: 0.3rem;
+            border-radius: 40px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .lang-btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: transparent;
+            color: #64748b;
+        }
+
+        .lang-btn.active {
+            background: #2563eb;
+            color: white;
+        }
+
+        /* 管理员登录按钮 */
+        .admin-login-btn {
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: white;
+            border: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: transform 0.2s;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+
+        .admin-login-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .admin-login-btn i {
+            font-size: 1.1rem;
+        }
+
+        /* 管理员面板 */
+        .admin-panel {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 1rem 0 2rem 0;
+            border: 2px solid #2563eb;
+            box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.2);
+            display: none;
+        }
+
+        .admin-panel.visible {
+            display: block;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            color: #2563eb;
+        }
+
+        .admin-header h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .admin-header i {
+            font-size: 2rem;
+        }
+
+        .admin-logout {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        /* 密码模态框 */
+        .password-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .password-modal.visible {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .modal-content h3 {
+            margin-bottom: 1.5rem;
+            color: #2563eb;
+        }
+
+        .password-input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .password-input:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .modal-buttons button {
+            flex: 1;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 10px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .modal-submit {
+            background: #2563eb;
+            color: white;
+        }
+
+        .modal-cancel {
+            background: #e2e8f0;
+            color: #1e293b;
+        }
+
+        /* 密码保护标志 */
+        .protected-badge {
+            background: #fef3c7;
+            color: #92400e;
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .protected-badge i {
+            color: #f59e0b;
+        }
+
+        /* 编辑状态样式 */
+        .editable {
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .editable[contenteditable="true"] {
+            background-color: #fff9e6;
+            border: 2px dashed #2563eb !important;
+            cursor: text;
+        }
+
+        .editable[contenteditable="true"]:hover {
+            background-color: #fef9c3;
+        }
+
+        /* 主卡片 */
+        .card {
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 35px -8px rgba(0,34,64,0.1);
+            padding: 2.5rem;
+            margin: 2rem 0 2.5rem 0;
+            border: 1px solid #ffffff50;
+        }
+
+        /* 公司介绍区域 */
+        .about-section {
+            margin-bottom: 3rem;
+        }
+
+        .section-label {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #4b5563;
+        }
+
+        .section-label i {
+            color: #2563eb;
+            font-size: 1.4rem;
+        }
+
+        .editable-area {
+            background: #f8fafd;
+            border-radius: 24px;
+            padding: 1.8rem 2rem;
+            border: 1px solid #e2e8f0;
+            transition: all 0.15s;
+            font-size: 1.05rem;
+        }
+
+        /* 双语内容容器 */
+        .bilingual-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .bilingual-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .lang-tag {
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            background: #e2e8f0;
+            color: #475569;
+            min-width: 40px;
+            text-align: center;
+        }
+
+        .lang-tag.zh {
+            background: #2563eb;
+            color: white;
+        }
+
+        .lang-tag.en {
+            background: #7c3aed;
+            color: white;
+        }
+
+        /* 产品相册 */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .product-card {
+            background: #ffffff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+            border: 1px solid #edf2f7;
+            transition: transform 0.2s;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -8px rgba(0,68,128,0.1);
+        }
+
+        .image-placeholder {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            background: #eef2f6;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #5f6c80;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+            cursor: pointer;
+            border-bottom: 1px dashed #b9c7da;
+            position: relative;
+        }
+
+        .image-placeholder i {
+            font-size: 2.4rem;
+            color: #8b9bb5;
+            margin-bottom: 8px;
+        }
+
+        .image-placeholder .small-hint {
+            font-size: 0.75rem;
+            background: #dbeafe;
+            padding: 0.2rem 0.8rem;
+            border-radius: 40px;
+            color: #1e4f8a;
+        }
+
+        .product-card img {
+            width: 100%;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+            display: block;
+        }
+
+        .product-info {
+            padding: 1rem 1rem 1.2rem;
+        }
+
+        .product-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .product-title-zh, .product-title-en {
+            font-size: 1rem;
+            padding: 0.1rem 0.3rem;
+            border-radius: 8px;
+            display: block;
+        }
+
+        .product-title-en {
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-top: 0.2rem;
+        }
+
+        .product-desc-zh, .product-desc-en {
+            font-size: 0.85rem;
+            color: #54657e;
+            margin-top: 4px;
+            padding: 0.1rem 0.3rem;
+            border-radius: 8px;
+            display: block;
+        }
+
+        .product-desc-en {
+            font-size: 0.8rem;
+            color: #64748b;
+        }
+
+        /* 删除产品按钮 */
+        .delete-product {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #ef4444;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 0.2s;
+            border: none;
+            z-index: 10;
+        }
+
+        .product-card:hover .delete-product {
+            opacity: 1;
+        }
+
+        .delete-product i {
+            font-size: 1rem;
+        }
+
+        /* 添加产品按钮 */
+        .add-product-btn {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 20px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 2rem;
+            transition: transform 0.2s;
+        }
+
+        .add-product-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .add-product-btn i {
+            font-size: 1.2rem;
+        }
+
+        /* 联系方式区域 */
+        .contact-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: space-between;
+            background: #f0f4fe;
+            border-radius: 28px;
+            padding: 2rem 2.5rem;
+            margin: 2rem 0 1.5rem;
+            border: 1px solid #ccdfff;
+        }
+
+        .contact-block {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex: 1 1 180px;
+        }
+
+        .contact-block i {
+            font-size: 2rem;
+            color: #2563eb;
+            background: white;
+            width: 3.2rem;
+            height: 3.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 60%;
+            box-shadow: 0 8px 16px -8px #2650b0a0;
+        }
+
+        .contact-data {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .contact-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: #475569;
+        }
+
+        .contact-value {
+            font-weight: 600;
+            font-size: 1.15rem;
+            line-height: 1.4;
+            border-radius: 12px;
+            padding: 0.2rem 0.5rem 0.2rem 0;
+        }
+
+        .contact-value[contenteditable="true"] {
+            cursor: text;
+        }
+
+        .contact-value[contenteditable="true"]:hover {
+            background: #ffffffb0;
+        }
+
+        .contact-value[contenteditable="true"]:focus {
+            outline: 2px solid #3b82f6;
+            background: white;
+            padding: 0.2rem 0.5rem;
+        }
+
+        /* 微信二维码区域 */
+        .qr-code-container {
+            margin-top: 0.5rem;
+            position: relative;
+        }
+
+        .qr-code-image {
+            max-width: 100px;
+            max-height: 100px;
+            border-radius: 10px;
+            cursor: pointer;
+            border: 2px solid white;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .qr-upload-hint {
+            font-size: 0.7rem;
+            color: #2563eb;
+            margin-top: 0.2rem;
+        }
+
+        /* 隐藏文件输入 */
+        .hidden-input {
+            display: none;
+        }
+
+        /* 提示信息 */
+        .edit-notice {
+            background: #dbeafe;
+            padding: 0.8rem 1.5rem;
+            border-radius: 60px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.7rem;
+            font-size: 0.9rem;
+            color: #1e4585;
+            margin: 0.5rem 0 1rem;
+            border: 1px solid #a9c9ff;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 3rem;
+            color: #7e8b9d;
+            font-size: 0.9rem;
+            border-top: 1px solid #e0e8f0;
+            padding-top: 2rem;
+        }
+
+        /* 语言特定显示 */
+        [data-lang="zh"] .en-only {
+            display: none;
+        }
+
+        [data-lang="en"] .zh-only {
+            display: none;
+        }
+    </style>
+</head>
+<body data-lang="zh">
+    <div class="container">
+        <!-- 导航 + 语言切换 + 管理员登录 -->
+        <div class="navbar">
+            <div class="logo-container">
+                <img src="" alt="Company Logo" class="logo-image" id="companyLogo" style="display: none;">
+                <div>
+                    <div class="logo-text" id="companyName">瑞玉泽机电设备有限公司</div>
+                    <div class="logo-text-sub" id="companyNameEn">Ruiyuze Electromechanical Equipment Co., Ltd.</div>
+                </div>
+            </div>
+            <div style="display: flex; gap: 1rem; align-items: center;">
+                <div class="language-switcher">
+                    <button class="lang-btn active" id="langZh">中文</button>
+                    <button class="lang-btn" id="langEn">English</button>
+                </div>
+                <button class="admin-login-btn" id="adminLoginBtn">
+                    <i class="fas fa-lock"></i> <span class="zh-only">管理员登录</span><span class="en-only">Admin Login</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 密码保护标志 -->
+        <div class="protected-badge">
+            <i class="fas fa-shield-alt"></i>
+            <span class="zh-only">此页面受密码保护，仅管理员可编辑</span>
+            <span class="en-only">Password protected, admin only</span>
+        </div>
+
+        <!-- 管理员面板 -->
+        <div class="admin-panel" id="adminPanel">
+            <div class="admin-header">
+                <div>
+                    <h3><i class="fas fa-crown"></i> <span class="zh-only">管理员模式</span><span class="en-only">Admin Mode</span></h3>
+                    <p style="color: #64748b; font-size: 0.9rem;">
+                        <span class="zh-only">您现在可以编辑所有内容</span>
+                        <span class="en-only">You can now edit all content</span>
+                    </p>
+                </div>
+                <button class="admin-logout" id="adminLogoutBtn">
+                    <span class="zh-only">退出登录</span><span class="en-only">Logout</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 密码模态框 -->
+        <div class="password-modal" id="passwordModal">
+            <div class="modal-content">
+                <h3><i class="fas fa-lock" style="margin-right: 10px;"></i><span class="zh-only">管理员验证</span><span class="en-only">Admin Verification</span></h3>
+                <input type="password" class="password-input" id="passwordInput" placeholder="请输入密码 / Enter password">
+                <div class="modal-buttons">
+                    <button class="modal-submit" id="submitPassword"><span class="zh-only">确认</span><span class="en-only">Confirm</span></button>
+                    <button class="modal-cancel" id="cancelPassword"><span class="zh-only">取消</span><span class="en-only">Cancel</span></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 核心内容区域 -->
+        <div class="card">
+            <!-- 公司介绍区块 -->
+            <div class="about-section">
+                <div class="section-label">
+                    <i class="fas fa-building"></i>
+                    <span class="zh-only">公司介绍</span>
+                    <span class="en-only">About Us</span>
+                </div>
+                <div class="editable-area bilingual-content">
+                    <div class="bilingual-item">
+                        <span class="lang-tag zh">中文</span>
+                        <div id="companyIntroZh" contenteditable="false" class="editable">
+                            <p><strong>瑞玉泽机电设备有限公司</strong> 成立于2010年，是一家专业从事机电设备研发、生产和销售的高新技术企业。</p>
+                            <p>公司主要产品包括：工业自动化设备、精密机械配件、智能控制系统等，产品远销欧美、东南亚等20多个国家和地区。</p>
+                            <p>✨ 企业愿景：成为全球领先的机电设备解决方案提供商。</p>
+                        </div>
+                    </div>
+                    <div class="bilingual-item">
+                        <span class="lang-tag en">English</span>
+                        <div id="companyIntroEn" contenteditable="false" class="editable">
+                            <p><strong>Ruiyuze Electromechanical Equipment Co., Ltd.</strong> founded in 2010, is a high-tech enterprise specializing in R&D, production and sales of electromechanical equipment.</p>
+                            <p>Main products include: industrial automation equipment, precision mechanical parts, intelligent control systems, exported to more than 20 countries.</p>
+                            <p>✨ Vision: To become a leading global provider of electromechanical solutions.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 产品展示区域 -->
+            <div class="section-label">
+                <i class="fas fa-cubes"></i>
+                <span class="zh-only">产品展示</span>
+                <span class="en-only">Products</span>
+            </div>
+            <div class="product-grid" id="productGrid">
+                <!-- 产品卡片将通过JavaScript动态生成 -->
+            </div>
+            
+            <!-- 添加产品按钮（仅管理员可见） -->
+            <div style="text-align: center; display: none;" id="addProductContainer">
+                <button class="add-product-btn" id="addProductBtn">
+                    <i class="fas fa-plus-circle"></i>
+                    <span class="zh-only">添加新产品</span>
+                    <span class="en-only">Add Product</span>
+                </button>
+            </div>
+
+            <!-- 联系方式区域 -->
+            <div class="contact-grid">
+                <div class="contact-block">
+                    <i class="fas fa-envelope"></i>
+                    <div class="contact-data">
+                        <span class="contact-label zh-only">电子邮件</span>
+                        <span class="contact-label en-only">Email</span>
+                        <span class="contact-value" id="contactEmail" contenteditable="false">ryz.sales@ryz.com</span>
+                    </div>
+                </div>
+                <div class="contact-block">
+                    <i class="fas fa-phone"></i>
+                    <div class="contact-data">
+                        <span class="contact-label zh-only">电话</span>
+                        <span class="contact-label en-only">Phone</span>
+                        <span class="contact-value" id="contactPhone" contenteditable="false">+86 512-8823 9921</span>
+                    </div>
+                </div>
+                <div class="contact-block">
+                    <i class="fab fa-weixin"></i>
+                    <div class="contact-data">
+                        <span class="contact-label zh-only">微信</span>
+                        <span class="contact-label en-only">WeChat</span>
+                        <div class="qr-code-container" id="wechatQRContainer">
+                            <img src="" alt="微信二维码" class="qr-code-image" id="wechatQRImage" style="display: none;">
+                            <div class="qr-upload-hint" id="qrUploadHint" style="display: none;">
+                                <span class="zh-only">点击上传二维码</span>
+                                <span class="en-only">Click to upload QR</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-block">
+                    <i class="fas fa-clock"></i>
+                    <div class="contact-data">
+                        <span class="contact-label zh-only">客服时间</span>
+                        <span class="contact-label en-only">Service Hours</span>
+                        <span class="contact-value" id="contactHours" contenteditable="false">9:00 - 18:00 (Mon-Fri)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 脚注 -->
+        <div class="footer">
+            <span class="zh-only">© 2024 瑞玉泽机电设备有限公司 版权所有</span>
+            <span class="en-only">© 2024 Ruiyuze Electromechanical Equipment Co., Ltd. All rights reserved.</span>
+        </div>
+    </div>
+
+    <!-- 隐藏的文件上传输入 -->
+    <input type="file" id="imageUpload" accept="image/*" class="hidden-input">
+    <input type="file" id="qrUpload" accept="image/*" class="hidden-input">
+    <input type="file" id="logoUpload" accept="image/*" class="hidden-input">
+
+    <script>
+        (function() {
+            // 管理员密码
+            const ADMIN_PASSWORD = 'Ruiyuze2023!';
+            
+            // 状态变量
+            let isAdmin = false;
+            let currentLang = 'zh';
+            let products = [];
+            let activeImageCardIndex = null;
+            let qrImageData = null;
+            let logoImageData = null;
+
+            // DOM 元素
+            const adminLoginBtn = document.getElementById('adminLoginBtn');
+            const adminPanel = document.getElementById('adminPanel');
+            const passwordModal = document.getElementById('passwordModal');
+            const passwordInput = document.getElementById('passwordInput');
+            const submitPassword = document.getElementById('submitPassword');
+            const cancelPassword = document.getElementById('cancelPassword');
+            const adminLogoutBtn = document.getElementById('adminLogoutBtn');
+            const companyIntroZh = document.getElementById('companyIntroZh');
+            const companyIntroEn = document.getElementById('companyIntroEn');
+            const contactEmail = document.getElementById('contactEmail');
+            const contactPhone = document.getElementById('contactPhone');
+            const contactHours = document.getElementById('contactHours');
+            const productGrid = document.getElementById('productGrid');
+            const addProductContainer = document.getElementById('addProductContainer');
+            const addProductBtn = document.getElementById('addProductBtn');
+            const imageUpload = document.getElementById('imageUpload');
+            const qrUpload = document.getElementById('qrUpload');
+            const logoUpload = document.getElementById('logoUpload');
+            const wechatQRImage = document.getElementById('wechatQRImage');
+            const qrUploadHint = document.getElementById('qrUploadHint');
+            const companyLogo = document.getElementById('companyLogo');
+            const langZh = document.getElementById('langZh');
+            const langEn = document.getElementById('langEn');
+
+            // 初始化产品数据
+            const defaultProducts = [
+                {
+                    id: 'p1',
+                    image: null,
+                    titleZh: '工业自动化设备',
+                    titleEn: 'Industrial Automation Equipment',
+                    descZh: '高性能自动化生产线，提高生产效率',
+                    descEn: 'High-performance automated production lines'
+                },
+                {
+                    id: 'p2',
+                    image: null,
+                    titleZh: '精密机械配件',
+                    titleEn: 'Precision Mechanical Parts',
+                    descZh: '高精度加工，适用于各类机械设备',
+                    descEn: 'High precision machining for various machinery'
+                },
+                {
+                    id: 'p3',
+                    image: null,
+                    titleZh: '智能控制系统',
+                    titleEn: 'Intelligent Control Systems',
+                    descZh: 'PLC控制系统，工业物联网解决方案',
+                    descEn: 'PLC control systems, IIoT solutions'
+                },
+                {
+                    id: 'p4',
+                    image: null,
+                    titleZh: '伺服电机',
+                    titleEn: 'Servo Motors',
+                    descZh: '高性能伺服电机，精准控制',
+                    descEn: 'High-performance servo motors, precise control'
+                }
+            ];
+
+            // 加载保存的数据
+            function loadSavedData() {
+                const savedProducts = localStorage.getItem('ryz_products');
+                if (savedProducts) {
+                    products = JSON.parse(savedProducts);
+                } else {
+                    products = defaultProducts;
+                }
+                
+                const savedQR = localStorage.getItem('ryz_wechat_qr');
+                if (savedQR) {
+                    qrImageData = savedQR;
+                    wechatQRImage.src = savedQR;
+                    wechatQRImage.style.display = 'block';
+                    qrUploadHint.style.display = 'none';
+                }
+
+                const savedLogo = localStorage.getItem('ryz_logo');
+                if (savedLogo) {
+                    logoImageData = savedLogo;
+                    companyLogo.src = savedLogo;
+                    companyLogo.style.display = 'block';
+                }
+
+                const savedIntroZh = localStorage.getItem('ryz_intro_zh');
+                if (savedIntroZh) companyIntroZh.innerHTML = savedIntroZh;
+                
+                const savedIntroEn = localStorage.getItem('ryz_intro_en');
+                if (savedIntroEn) companyIntroEn.innerHTML = savedIntroEn;
+                
+                const savedEmail = localStorage.getItem('ryz_email');
+                if (savedEmail) contactEmail.textContent = savedEmail;
+                
+                const savedPhone = localStorage.getItem('ryz_phone');
+                if (savedPhone) contactPhone.textContent = savedPhone;
+                
+                const savedHours = localStorage.getItem('ryz_hours');
+                if (savedHours) contactHours.textContent = savedHours;
+            }
+
+            // 保存产品数据
+            function saveProducts() {
+                localStorage.setItem('ryz_products', JSON.stringify(products));
+            }
+
+            // 渲染产品网格
+            function renderProducts() {
+                productGrid.innerHTML = '';
+                products.forEach((product, index) => {
+                    const productCard = createProductCard(product, index);
+                    productGrid.appendChild(productCard);
+                });
+            }
+
+            // 创建产品卡片
+            function createProductCard(product, index) {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.dataset.index = index;
+
+                // 图片占位符
+                const imageDiv = document.createElement('div');
+                imageDiv.className = 'image-placeholder';
+                imageDiv.dataset.card = index;
+                
+                if (product.image) {
+                    const img = document.createElement('img');
+                    img.src = product.image;
+                    img.alt = product.titleZh;
+                    imageDiv.appendChild(img);
+                    
+                    if (isAdmin) {
+                        const overlayHint = document.createElement('div');
+                        overlayHint.style.position = 'absolute';
+                        overlayHint.style.bottom = '4px';
+                        overlayHint.style.right = '4px';
+                        overlayHint.style.background = '#2563ebdd';
+                        overlayHint.style.color = 'white';
+                        overlayHint.style.borderRadius = '20px';
+                        overlayHint.style.padding = '2px 8px';
+                        overlayHint.style.fontSize = '0.7rem';
+                        overlayHint.innerText = currentLang === 'zh' ? '替换' : 'Replace';
+                        overlayHint.style.pointerEvents = 'none';
+                        imageDiv.style.position = 'relative';
+                        imageDiv.appendChild(overlayHint);
+                    }
+                } else {
+                    imageDiv.innerHTML = `
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <span class="small-hint">${isAdmin ? (currentLang === 'zh' ? '点击上传照片' : 'Click to upload') : ''}</span>
+                    `;
+                }
+
+                // 产品信息
+                const infoDiv = document.createElement('div');
+                infoDiv.className = 'product-info';
+                
+                const titleDiv = document.createElement('div');
+                titleDiv.className = 'product-title';
+                
+                const titleZh = document.createElement('span');
+                titleZh.className = 'product-title-zh editable';
+                titleZh.contentEditable = isAdmin;
+                titleZh.textContent = product.titleZh;
+                
+                const titleEn = document.createElement('span');
+                titleEn.className = 'product-title-en editable';
+                titleEn.contentEditable = isAdmin;
+                titleEn.textContent = product.titleEn;
+                
+                titleDiv.appendChild(titleZh);
+                titleDiv.appendChild(titleEn);
+                
+                const descZh = document.createElement('div');
+                descZh.className = 'product-desc-zh editable';
+                descZh.contentEditable = isAdmin;
+                descZh.textContent = product.descZh;
+                
+                const descEn = document.createElement('div');
+                descEn.className = 'product-desc-en editable';
+                descEn.contentEditable = isAdmin;
+                descEn.textContent = product.descEn;
+                
+                infoDiv.appendChild(titleDiv);
+                infoDiv.appendChild(descZh);
+                infoDiv.appendChild(descEn);
+                
+                card.appendChild(imageDiv);
+                card.appendChild(infoDiv);
+
+                // 删除按钮（仅管理员可见）
+                if (isAdmin) {
+                    const deleteBtn = document.createElement('div');
+                    deleteBtn.className = 'delete-product';
+                    deleteBtn.innerHTML = '<i class="fas fa-trash"></i>';
+                    deleteBtn.onclick = (e) => {
+                        e.stopPropagation();
+                        deleteProduct(index);
+                    };
+                    card.appendChild(deleteBtn);
+                }
+
+                return card;
+            }
+
+            // 删除产品
+            function deleteProduct(index) {
+                if (!isAdmin) return;
+                products.splice(index, 1);
+                saveProducts();
+                renderProducts();
+                initImagePlaceholders();
+            }
+
+            // 添加新产品
+            function addProduct() {
+                if (!isAdmin) return;
+                const newProduct = {
+                    id: 'p' + Date.now(),
+                    image: null,
+                    titleZh: '新产品',
+                    titleEn: 'New Product',
+                    descZh: '点击编辑产品描述',
+                    descEn: 'Click to edit description'
+                };
+                products.push(newProduct);
+                saveProducts();
+                renderProducts();
+                initImagePlaceholders();
+            }
+
+            // 设置编辑状态
+            function setEditMode(enabled) {
+                isAdmin = enabled;
+                
+                // 更新可编辑元素
+                const editableElements = [
+                    companyIntroZh,
+                    companyIntroEn,
+                    contactEmail,
+                    contactPhone,
+                    contactHours
+                ];
+                
+                editableElements.forEach(el => {
+                    el.contentEditable = enabled;
+                    if (enabled) {
+                        el.classList.add('editable');
+                    } else {
+                        el.classList.remove('editable');
+                    }
+                });
+                
+                // 显示/隐藏管理员面板和添加产品按钮
+                adminPanel.classList.toggle('visible', enabled);
+                addProductContainer.style.display = enabled ? 'block' : 'none';
+                
+                // 重新渲染产品
+                renderProducts();
+                
+                // 初始化图片上传监听
+                initImagePlaceholders();
+                
+                // 处理二维码和Logo区域
+                if (enabled) {
+                    wechatQRImage.style.cursor = 'pointer';
+                    companyLogo.style.cursor = 'pointer';
+                    qrUploadHint.style.display = qrImageData ? 'none' : 'block';
+                } else {
+                    wechatQRImage.style.cursor = 'default';
+                    companyLogo.style.cursor = 'default';
+                    qrUploadHint.style.display = 'none';
+                }
+            }
+
+            // 设置语言
+            function setLanguage(lang) {
+                currentLang =
